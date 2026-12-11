@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FitTrack AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ring" id="ring" role="alert">Time to train. Your gym alarm is ringing. <button class="btn alt" id="stop">Stop alarm</button></div>
+<header class="top"><div class="wrap">
+<div class="brand">FitTrack AI</div>
+<div class="hero-day"><h1 id="dayName">Today</h1><span class="d" id="dayDate"></span></div>
+<p class="lead" id="lead">One place for today’s workout, meals, gym alarm and progress photos, with a coach that tells you what to change when results stall.</p>
+</div></header>
+<nav><div class="wrap" role="tablist">
+<button role="tab" data-t="today" aria-selected="true">🏋️ Workout</button>
+<button role="tab" data-t="diet" aria-selected="false">🥗 Diet</button>
+<button role="tab" data-t="alarm" aria-selected="false">⏰ Alarm</button>
+<button role="tab" data-t="progress" aria-selected="false">📈 Progress</button>
+<button role="tab" data-t="coach" aria-selected="false">🤖 AI coach</button>
+</div></nav>
+<main class="wrap">
+
+<section id="today" class="on">
+<div class="card row">
+<div><label for="goal">Goal</label><select id="goal"><option value="loss">Weight loss</option><option value="gain">Muscle gain</option><option value="maintain">Maintenance</option></select></div>
+<div><label for="pref">Food preference</label><select id="pref"><option value="veg">Vegetarian</option><option value="non">Non-vegetarian</option></select></div>
+<div><label for="wt0">Current weight (kg)</label><input id="wt0" type="number" min="30" max="250" step="0.1" value="70"></div>
+</div>
+<h2 id="wTitle"></h2><p class="note" id="wSub"></p>
+<div class="card scroll"><table><thead><tr><th>Exercise</th><th>Sets</th><th>Reps</th><th>Rest</th></tr></thead><tbody id="wBody"></tbody></table></div>
+<p class="note">Warm up for 5–10 minutes first. Stop any exercise that causes sharp pain, and ask a trainer to check your form.</p>
+</section>
+
+<section id="diet">
+<h2>Today’s meals</h2>
+<div class="stats"><div><span>Calories</span><strong id="kcal"></strong></div><div><span>Protein</span><strong id="prot"></strong></div><div><span>Water</span><strong id="water"></strong></div></div>
+<div class="card" id="meals"></div>
+<p class="note">Targets are estimates from your weight and goal. They are not medical advice.</p>
+</section>
+
+<section id="alarm">
+<h2>Gym alarm</h2>
+<div class="card row">
+<div><label for="atime">Alarm time</label><input id="atime" type="time" value="05:00"></div>
+<div><label for="adays">Repeat</label><select id="adays"><option value="all">Every day</option><option value="gym">Gym days (Mon–Sat)</option></select></div>
+</div>
+<div class="row" style="margin-bottom:12px"><button class="btn" id="aset">Set alarm</button><button class="btn alt" id="aoff">Turn off</button></div>
+<p id="astat" class="note"></p>
+<p class="note">The alarm rings with sound and a notification while this page is open in a browser tab. Keep the tab open and your volume up.</p>
+</section>
+
+<section id="progress">
+<h2>Log today’s progress</h2>
+<div class="card">
+<div class="row">
+<div><label for="pw">Weight (kg)</label><input id="pw" type="number" step="0.1" min="30" max="250"></div>
+<div><label for="pwaist">Waist (cm, optional)</label><input id="pwaist" type="number" step="0.1"></div>
+<div><label for="pchest">Chest (cm, optional)</label><input id="pchest" type="number" step="0.1"></div>
+<div><label for="parm">Arms (cm, optional)</label><input id="parm" type="number" step="0.1"></div>
+</div>
+<div style="margin:12px 0"><label for="pphoto">Progress photo</label><input id="pphoto" type="file" accept="image/*"></div>
+<button class="btn" id="psave">Save today’s entry</button> <span id="pmsg" class="note"></span>
+</div>
+<div class="stats" id="pstats"></div>
+<div class="card scroll"><h3>Weight over time</h3><div id="chart"></div></div>
+<div class="card"><h3 style="margin-bottom:10px">First day vs latest</h3><div class="cmp" id="cmp"></div></div>
+<div class="card"><h3 style="margin-bottom:10px">Photo timeline</h3><div class="strip" id="strip"></div></div>
+<button class="btn alt" id="preset">Clear all progress data</button>
+<p class="note">Everything is stored only in this browser on this device.</p>
+</section>
+
+<section id="coach">
+<h2>AI coach</h2>
+<p class="note">Rule-based analysis of your weight trend and body measurements against your goal.</p>
+<div id="advice"></div>
+<button class="btn" id="arun">Analyze my progress</button>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
